@@ -4,7 +4,7 @@ import { addDays, formatISO, minutesOfDay, monthMatrix, parseISO, weekDates } fr
 
 /**
  * `3day` is the phone's week: three columns a phone can actually read, where seven left each event
- * a 40px sliver reading "🔁…". It starts on the anchor day rather than a week boundary.
+ * a 40px sliver reading. It starts on the anchor day rather than a week boundary.
  */
 export type CalView = "month" | "week" | "3day" | "day";
 
