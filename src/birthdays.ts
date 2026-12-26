@@ -142,8 +142,8 @@ export function birthdayDigestBits(people: Person[], todayISO: string, aheadDays
   for (const p of people) {
     if (!celebrated(p)) continue;
     const next = nextBirthday(p.dob, todayISO);
-    if (next.inDays === 0) bits.push(`🎂 ${p.name} today${next.age != null ? ` (${next.age})` : ""}`);
-    else if (aheadDays > 0 && next.inDays === aheadDays) bits.push(`🎂 ${p.name} in ${aheadDays} day${aheadDays === 1 ? "" : "s"}`);
+    if (next.inDays === 0) bits.push( ${p.name} today${next.age != null ? ` (${next.age})` : ""}`);
+    else if (aheadDays > 0 && next.inDays === aheadDays) bits.push( ${p.name} in ${aheadDays} day${aheadDays === 1 ? "" : "s"}`);
   }
   return bits.sort();
 }
