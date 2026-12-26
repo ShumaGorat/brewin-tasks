@@ -287,13 +287,13 @@ export class CaptureModal extends Modal {
     const endBtn = dateRow.createEl("button", { cls: "brewin-chip" });
     const dueBtn = dateRow.createEl("button", { cls: "brewin-chip" });
     const renderDates = () => {
-      schedBtn.setText(this.scheduled ? `📅 ${this.scheduled}` : "📅 Schedule");
+      schedBtn.setText(this.scheduled ? `${this.scheduled}` : "Schedule");
       // The end date is meaningless without a start, so it stays disabled until there is one.
       endBtn.setText(this.endDate ? `→ ${this.endDate}` : "→ Ends");
       endBtn.toggleClass("brewin-chip-disabled", !this.scheduled);
       // A multi-day task is rare: the chip appears when it's switched on in Settings, or the task has one.
       endBtn.toggleClass("brewin-hidden", !fieldShown(this.settings.taskWindowFields, "endDate", !!this.endDate));
-      dueBtn.setText(this.due ? `🚩 ${this.due}` : "🚩 Due");
+      dueBtn.setText(this.due ? `${this.due}` : "Due");
       schedBtn.toggleClass("brewin-chip-set", !!this.scheduled);
       endBtn.toggleClass("brewin-chip-set", !!this.endDate);
       dueBtn.toggleClass("brewin-chip-set", !!this.due);
@@ -626,7 +626,7 @@ export class CaptureModal extends Modal {
       endSel.value = this.repeatEnd;
       untilBtn.toggleClass("brewin-hidden", this.repeatEnd !== "on");
       countInput.toggleClass("brewin-hidden", this.repeatEnd !== "after");
-      untilBtn.setText(this.repeatUntil ? `📅 ${this.repeatUntil}` : "📅 Pick a date");
+      untilBtn.setText(this.repeatUntil ? `${this.repeatUntil}` : "Pick a date");
       untilBtn.toggleClass("brewin-chip-set", !!this.repeatUntil);
       countInput.value = String(this.repeatCount);
     };
