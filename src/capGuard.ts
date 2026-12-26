@@ -29,7 +29,7 @@ class CapModal extends Modal {
     for (const p of this.o.active) {
       const row = list.createDiv({ cls: "brewin-cap-row" });
       row.createSpan({ cls: "brewin-cap-name", text: p.name });
-      const b = row.createEl("button", { text: "⏸ Park" });
+      const b = row.createEl("button", { text: "Park" });
       b.setAttr("aria-label", `Park ${p.name}`);
       b.addEventListener("click", () => runAsync(async () => {
         b.disabled = true;
