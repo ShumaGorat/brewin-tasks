@@ -27,12 +27,12 @@ export interface TaskAttribute {
 export type AttrValue = string | number | boolean;
 
 export const ATTR_KINDS: { kind: AttrKind; label: string; icon: string; hint: string }[] = [
-  { kind: "text", label: "Text", icon: "🏷", hint: "any words — a room, a reference" },
-  { kind: "number", label: "Number", icon: "#️⃣", hint: "a cost, a distance — with a unit if you like" },
-  { kind: "date", label: "Date", icon: "📆", hint: "a day other than scheduled and due — ordered by, delivered" },
-  { kind: "choice", label: "Choice", icon: "🔘", hint: "one of a list you keep — low / medium / high" },
-  { kind: "bool", label: "Yes / no", icon: "☑️", hint: "a tick — needs parts, paid" },
-  { kind: "link", label: "Link to a note", icon: "🔗", hint: "a person, a place, a client" },
+  { kind: "text", label: "Text", hint: "any words — a room, a reference" },
+  { kind: "number", label: "Number", hint: "a cost, a distance — with a unit if you like" },
+  { kind: "date", label: "Date", hint: "a day other than scheduled and due — ordered by, delivered" },
+  { kind: "choice", label: "Choice", hint: "one of a list you keep — low / medium / high" },
+  { kind: "bool", label: "Yes / no", hint: "a tick — needs parts, paid" },
+  { kind: "link", label: "Link to a note", hint: "a person, a place, a client" },
 ];
 
 /** Keys the Planner (or Obsidian) already uses on a task note — an attribute can't take one. */
@@ -164,7 +164,7 @@ export function formatAttr(attr: TaskAttribute, v: AttrValue): string {
   }
 }
 
-/** The row chip: "💷 £120", "🏷 Mum" — and a yes/no attribute only when ticked, by its name. */
+/** The row chip: and a yes/no attribute only when ticked, by its name. */
 export function attrChip(attr: TaskAttribute, v: AttrValue): string | null {
   if (attr.kind === "bool") return v ? `${attr.icon} ${attr.label}` : null;
   return `${attr.icon} ${formatAttr(attr, v)}`;
