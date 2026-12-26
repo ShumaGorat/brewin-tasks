@@ -32,15 +32,15 @@ export interface BoardContext {
 }
 
 const STATUS: { id: Status; label: string; icon: string }[] = [
-  { id: "todo", label: "To do", icon: "☐" },
-  { id: "hold", label: "On hold", icon: "⏸" },
-  { id: "someday", label: "Someday", icon: "💭" },
-  { id: "done", label: "Done", icon: "✓" },
+  { id: "todo", label: "To do" },
+  { id: "hold", label: "On hold" },
+  { id: "someday", label: "Someday" },
+  { id: "done", label: "Done" },
 ];
 const PRIORITY: { id: Priority; label: string; icon: string }[] = [
-  { id: "high", label: "High", icon: "🔴" },
-  { id: "normal", label: "Normal", icon: "⚪" },
-  { id: "low", label: "Low", icon: "🔵" },
+  { id: "high", label: "High" },
+  { id: "normal", label: "Normal" },
+  { id: "low", label: "Low", icon },
 ];
 
 /**
@@ -76,10 +76,10 @@ export function quadrantOf(t: Pick<Task, "priority" | "scheduled" | "due">, toda
 }
 
 const MATRIX: { id: Quadrant; label: string; icon: string; hint: string }[] = [
-  { id: "do", label: "Do now", icon: "🔥", hint: "urgent · important" },
-  { id: "plan", label: "Plan it", icon: "🗓", hint: "important · not urgent" },
-  { id: "quick", label: "Quick or hand off", icon: "⚡", hint: "urgent · not important" },
-  { id: "later", label: "Later", icon: "💤", hint: "not urgent · not important" },
+  { id: "do", label: "Do now", hint: "urgent · important" },
+  { id: "plan", label: "Plan it", hint: "important · not urgent" },
+  { id: "quick", label: "Quick or hand off", hint: "urgent · not important" },
+  { id: "later", label: "Later", hint: "not urgent · not important" },
 ];
 
 const projectName = (path: string) => path.split("/").pop()!.replace(/\.md$/, "");
