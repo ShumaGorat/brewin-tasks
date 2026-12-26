@@ -264,9 +264,9 @@ export class DashboardView extends DashMenuPane {
       row.createSpan({ text });
       row.addEventListener("click", go);
     };
-    line("📌", "Today: what's planned for today, and what's left over. Press ＋ to add a task; type “tomorrow 3pm @home” and it understands.", "Add a task", () => this.newTask());
-    if (featureOn(s, "projects")) line("📁", "Projects: bigger things made of steps, each with a next action. The ☰ menu lists them.", "Show the projects", () => this.go({ view: "projects" }));
-    line("🗓", "Calendar: your day, week and month, with tasks and events on the clock. Drag one to move it.", "Open the calendar", () => runAsync(async () => this.plugin.activateCalendar()));
+    line("Today: what's planned for today, and what's left over. Press ＋ to add a task; type “tomorrow 3pm @home” and it understands.", "Add a task", () => this.newTask());
+    if (featureOn(s, "projects")) line("Projects: bigger things made of steps, each with a next action. The ☰ menu lists them.", "Show the projects", () => this.go({ view: "projects" }));
+    line("Calendar: your day, week and month, with tasks and events on the clock. Drag one to move it.", "Open the calendar", () => runAsync(async () => this.plugin.activateCalendar()));
     const btns = card.createDiv({ cls: "brewin-start-here-buttons" });
     const add = btns.createEl("button", { cls: "mod-cta", text: "＋ Add your first task" });
     add.addEventListener("click", () => this.newTask());
@@ -292,14 +292,14 @@ export class DashboardView extends DashMenuPane {
     );
   }
 
-  /** Is the 📆 Calendar view what the page shows? A project page is never the calendar. */
+  /** Is the Calendar view what the page shows? A project page is never the calendar. */
   protected showsCalendar(): boolean {
     return this.view === "calendar" && !this.project && !this.standalonePath;
   }
 
   protected currentTitle(): string {
     const saved = this.matchedFilter();
-    if (saved) return `🔖 ${saved.name}`;
+    if (saved) return `${saved.name}`;
     if (this.project) return `⚡ ${this.projects.find((p) => p.path === this.project)?.name ?? "Project"}`;
     const v = DASH_VIEWS.find((x) => x.id === this.view);
     return v ? `${v.icon} ${v.label}` : "";
@@ -359,7 +359,7 @@ export class DashboardView extends DashMenuPane {
         ["list", "≡", "List"],
         ["board", "▦", "Board"],
       ];
-      if (this.view === "projects") options.unshift(["overview", "📊", "Overview"]);
+      if (this.view === "projects") options.unshift(["overview", "Overview"]);
       if (this.view === "projects") options.push(["timeline", "▬", "Timeline"]);
       options.forEach(([value, icon, name]) => {
         const b = lay.createEl("button", { text: Platform.isPhone ? icon : `${icon} ${name}`, cls: current === value ? "active" : "" });
@@ -551,10 +551,10 @@ export class DashboardView extends DashMenuPane {
     // ── Buckets (All) ──
     const late = [...buckets.overdue, ...buckets.carried];
     if (late.length) this.renderLate(root, late, today);
-    this.section(root, "📌 Today", buckets.today, "brewin-today");
+    this.section(root, "Today", buckets.today, "brewin-today");
 
     if (buckets.upcoming.length) {
-      const head = this.sectionHeader(root, "🗓 Upcoming", buckets.upcoming.length);
+      const head = this.sectionHeader(root, "Upcoming", buckets.upcoming.length);
       const body = root.createDiv();
       this.foldHeading(head, body, true);
       for (const group of groupByDate(buckets.upcoming)) {
@@ -563,8 +563,8 @@ export class DashboardView extends DashMenuPane {
       }
     }
 
-    this.section(root, "📥 Unplanned", buckets.unplanned, "brewin-unplanned");
-    this.section(root, "⏸ On hold", buckets.onhold, "brewin-onhold");
+    this.section(root, "Unplanned", buckets.unplanned, "brewin-unplanned");
+    this.section(root, "On hold", buckets.onhold, "brewin-onhold");
     if (buckets.someday.length) this.renderSomeday(root, buckets.someday);
 
     // ── Project tasks ──
@@ -572,7 +572,7 @@ export class DashboardView extends DashMenuPane {
       const src = new ProjectTaskSource(this.app, this.plugin.settings);
       const projTasks = await src.getProjectTasks();
       if (projTasks.length) {
-        this.sectionHeader(root, "⚡ Project tasks", projTasks.length);
+        this.sectionHeader(root, "Project tasks", projTasks.length);
         const byProject = new Map<string, ProjectTask[]>();
         projTasks.forEach((p) => {
           if (!byProject.has(p.projectName)) byProject.set(p.projectName, []);
@@ -587,7 +587,7 @@ export class DashboardView extends DashMenuPane {
 
     // ── Checkbox tasks in other notes, by note ──
     if (notes.length) {
-      this.sectionHeader(root, "🗒 In your notes", notes.length);
+      this.sectionHeader(root, "In your notes", notes.length);
       const src = new ProjectTaskSource(this.app, this.plugin.settings);
       const byNote = new Map<string, ProjectTask[]>();
       for (const pt of notes) byNote.set(pt.projectPath, [...(byNote.get(pt.projectPath) ?? []), pt]);
@@ -601,7 +601,7 @@ export class DashboardView extends DashMenuPane {
     if (this.plugin.settings.showCompleted) {
       const done = tasks.filter((t) => t.status === "done" && t.completed === today);
       if (done.length) {
-        this.sectionHeader(root, "✅ Done today", done.length);
+        this.sectionHeader(root, "Done today", done.length);
         done.forEach((t) => this.taskRow(root, t, true));
       }
     }
@@ -647,7 +647,7 @@ export class DashboardView extends DashMenuPane {
       void this.render();
     };
 
-    act("📅 Schedule…", async () => {
+    act("Schedule…", async () => {
       const picked = await pickDate(this.app, todayISO(), this.plugin.settings.firstDayOfWeek, {
         selectedLabel: "Scheduled",
       });
@@ -682,21 +682,21 @@ export class DashboardView extends DashMenuPane {
       })).open();
     });
 
-    act("🔴 Priority", () =>
+    act("Priority", () =>
       run(async () => {
         const changed = await this.plugin.store.bulkSetPriority(this.selectedTasks(), "high");
         return `${changed} task${changed === 1 ? "" : "s"} set to high`;
       })
     );
 
-    act("⏸ Hold", () =>
+    act("Hold", () =>
       run(async () => {
         const changed = await this.plugin.store.bulkSetStatus(this.selectedTasks(), "hold");
         return `${changed} task${changed === 1 ? "" : "s"} put on hold`;
       })
     );
 
-    act("💭 Someday", () =>
+    act("Someday", () =>
       run(async () => {
         // Recurring tasks keep their schedule; a wishlist is for one-offs.
         const changed = await this.plugin.store.bulkSetStatus(this.selectedTasks().filter((x) => !x.recurrence), "someday");
@@ -714,7 +714,7 @@ export class DashboardView extends DashMenuPane {
     );
 
     act(
-      "🗑 Delete",
+      "Delete",
       () => {
         const tasks = this.selectedTasks();
         new ConfirmModal(this.app, {
@@ -745,7 +745,7 @@ export class DashboardView extends DashMenuPane {
    * to move it. It was three names on three screens, with four buttons under every row.
    */
   protected renderLate(root: HTMLElement, tasks: Task[], today: string): void {
-    const head = this.sectionHeader(root, "⏳ Late", tasks.length);
+    const head = this.sectionHeader(root, "Late", tasks.length);
     // Red when a deadline has been missed; the rows say which.
     if (tasks.some((t) => t.due && t.due < today)) head.addClass("brewin-overdue");
     const all = head.createEl("button", { text: "Move all to… ▾", cls: "brewin-chip-mini", attr: { "data-focus": "move-late" } });
@@ -822,7 +822,7 @@ export class DashboardView extends DashMenuPane {
   }
 
   /** Birthdays: the year ahead month by month, then everyone whose note still needs a date. */
-  /** 📦 Deliveries: late, today, coming, then going back and the last fortnight's arrivals (folded). */
+  /** Deliveries: late, today, coming, then going back and the last fortnight's arrivals (folded). */
   protected renderDeliveries(root: HTMLElement, tasks: Task[], today: string): void {
     const add = root.createEl("button", { cls: "brewin-deliveries-add", text: "＋ Add a delivery" });
     add.addEventListener("click", () => this.plugin.newDelivery("", () => void this.render()));
@@ -867,10 +867,10 @@ export class DashboardView extends DashMenuPane {
         const main = row.createDiv({ cls: "brewin-bday-main" });
         const name = pressable(main.createSpan({ cls: "brewin-task-link", text: r.person.name }));
         name.addEventListener("click", () => this.openNote(r.person.path));
-        const when = r.inDays === 0 ? "today 🎉" : r.inDays === 1 ? "tomorrow" : r.inDays <= 31 ? `in ${r.inDays} days` : "";
+        const when = r.inDays === 0 ? "today" : r.inDays === 1 ? "tomorrow" : r.inDays <= 31 ? `in ${r.inDays} days` : "";
         const meta = [r.age != null ? `turns ${r.age}` : "", when].filter(Boolean).join(" · ");
         if (meta) main.createSpan({ cls: "brewin-bday-meta", text: meta });
-        this.iconBtn(row, "✏️", `Change ${r.person.name}'s birthday`, () => this.promptBirthday(r.person));
+        this.iconBtn(row,`Change ${r.person.name}'s birthday`, () => this.promptBirthday(r.person));
       }
     }
 
@@ -892,7 +892,7 @@ export class DashboardView extends DashMenuPane {
       }
     };
     // What can't be read is a mistake to fix, so it is open; the rest is reference, folded.
-    listSection("bday-unreadable", "⚠️ Can't read the date", page.unreadable, "Fix…", true);
+    listSection("bday-unreadable", "Can't read the date", page.unreadable, "Fix…", true);
     listSection("bday-nodate", "No birthday yet", page.noDate, "Set…", false);
     listSection("bday-hidden", "Hidden — Birthday:: hidden", page.hidden, null, true);
     listSection("bday-died", "Died", page.died, null, true);
@@ -1008,8 +1008,8 @@ export class DashboardView extends DashMenuPane {
         done: a.doneCount,
       }),
     });
-    head.createEl("button", { text: "☀️ Plan my day", cls: "brewin-chip-mini", attr: { "data-focus": "plan-day" } }).addEventListener("click", () => this.plugin.planDay());
-    head.createEl("button", { text: "🌙 Shut down", cls: "brewin-chip-mini", attr: { "data-focus": "shut-down" } }).addEventListener("click", () => this.plugin.shutDown());
+    head.createEl("button", { text: "Plan my day", cls: "brewin-chip-mini", attr: { "data-focus": "plan-day" } }).addEventListener("click", () => this.plugin.planDay());
+    head.createEl("button", { text: "Shut down", cls: "brewin-chip-mini", attr: { "data-focus": "shut-down" } }).addEventListener("click", () => this.plugin.shutDown());
 
     this.renderRoutines(root);
 
@@ -1044,8 +1044,8 @@ export class DashboardView extends DashMenuPane {
       const strip = root.createDiv({ cls: "brewin-allday-strip" });
       a.allDayEvents.forEach((e) => {
         const isTraining = e.path.startsWith("training:");
-        const chip = strip.createSpan({ cls: "brewin-allday-chip" + (isTraining ? " is-training" : ""), text: isTraining ? `🛌 ${e.title}` : e.title });
-        if (e.location) chip.setAttr("title", `📍 ${e.location}`);
+        const chip = strip.createSpan({ cls: "brewin-allday-chip" + (isTraining ? " is-training" : ""), text: isTraining ? `${e.title}` : e.title });
+        if (e.location) chip.setAttr("title", ${e.location}`);
         // A rest day from the Fitness plan has no note behind it to open; another calendar's event, its details.
         const external = this.plugin.ics.item(e.path);
         if (external) pressable(chip, { label: `${e.title}, from ${external.category} — see the details` }).addEventListener("click", () => this.plugin.openExternal(external));
@@ -1053,12 +1053,12 @@ export class DashboardView extends DashMenuPane {
       });
     }
 
-    // ⭐ The day's top three head the list (Plan my day, or ⋯ → Top 3); they aren't repeated below,
+    // The day's top three head the list (Plan my day, or ⋯ → Top 3); they aren't repeated below,
     // except on the clock, which stays a complete timeline.
     const top = tasks.filter((t) => isTop(t, today));
     const topOpen = new Set(top.filter((t) => t.status !== "done").map((t) => t.path));
     if (top.length) {
-      this.sectionHeader(root, "⭐ Top 3", topOpen.size);
+      this.sectionHeader(root, "Top 3", topOpen.size);
       const band = root.createDiv({ cls: "brewin-top" });
       for (const t of top) this.taskRow(band, t, t.status === "done");
     }
@@ -1072,17 +1072,17 @@ export class DashboardView extends DashMenuPane {
     const eveningFrom = planWindow(this.plugin.settings.autoScheduleStart, this.plugin.settings.autoScheduleEnd).to;
     const split = splitEvening({ timed: a.timed, anytime }, today, eveningFrom);
     if (split.day.length) {
-      this.sectionHeader(root, "⏰ Timed", split.day.length);
+      this.sectionHeader(root, "Timed", split.day.length);
       this.renderTimedRows(root.createDiv(), split.day, today);
     }
 
     if (split.anytime.length) {
-      this.sectionHeader(root, "📋 Anytime", split.anytime.length);
+      this.sectionHeader(root, "Anytime", split.anytime.length);
       const body = root.createDiv();
       split.anytime.forEach((t) => this.taskRow(body, t));
     }
     if (split.evening.length || split.eveningTasks.length) {
-      this.sectionHeader(root, "🌙 This evening", split.evening.length + split.eveningTasks.length);
+      this.sectionHeader(root, "This evening", split.evening.length + split.eveningTasks.length);
       const body = root.createDiv();
       this.renderTimedRows(body, split.evening, today);
       split.eveningTasks.forEach((t) => this.taskRow(body, t));
@@ -1090,7 +1090,7 @@ export class DashboardView extends DashMenuPane {
 
     // Checkbox tasks in other notes planned or due by today — a to-do in a day note, a dated line elsewhere.
     const noteDue = notes.filter((pt) => (pt.scheduled !== null && pt.scheduled <= today) || (pt.due !== null && pt.due <= today));
-    if (noteDue.length) this.noteSection(root, "🗒 In your notes", noteDue, today);
+    if (noteDue.length) this.noteSection(root, "In your notes", noteDue, today);
     this.renderStepsToday(root, today);
 
     if (!a.overdue.length && !a.timed.length && !a.anytime.length && !a.carried.length && !top.length && !noteDue.length) {
@@ -1133,7 +1133,7 @@ export class DashboardView extends DashMenuPane {
         const line = body.createDiv({ cls: "brewin-agenda-row is-event" });
         line.createSpan({ cls: "brewin-agenda-time", text: row.time });
         line.createSpan({ cls: "brewin-agenda-title", text: row.title });
-        if (row.location) line.createSpan({ cls: "brewin-agenda-location", text: `📍 ${row.location}` });
+        if (row.location) line.createSpan({ cls: "brewin-agenda-location", text: `${row.location}` });
         // Another calendar's event opens its details; the Planner's own, its note.
         const external = this.plugin.ics.item(row.path);
         line.setAttr("aria-label", `${row.time} ${row.title}${row.location ? `, ${row.location}` : ""} — ${external ? `from ${external.category}, see the details` : "open the event's note"}`);
@@ -1163,7 +1163,7 @@ export class DashboardView extends DashMenuPane {
   }
 
   /**
-   * ✅ Completed: what was finished today, folded away under its heading (the fold is remembered).
+   * Completed: what was finished today, folded away under its heading (the fold is remembered).
    * A one-off unticks to reopen. A repeating task has already moved on to its next date when ticked,
    * so it is shown done, but can't be unticked from here.
    */
@@ -1172,7 +1172,7 @@ export class DashboardView extends DashMenuPane {
     const n = done.doneOneOff.length + done.doneRecurring.length;
     if (!n) return;
     const s = this.plugin.settings;
-    const head = this.sectionHeader(root, "✅ Completed", n);
+    const head = this.sectionHeader(root, "Completed", n);
     head.addClass("brewin-done-head");
     const chevron = head.createSpan({ cls: "brewin-fold-chevron", text: s.todayDoneOpen ? "▾" : "▸" });
     chevron.setAttr("aria-hidden", "true");
@@ -1192,7 +1192,7 @@ export class DashboardView extends DashMenuPane {
       box.setAttr("aria-label", "Done today — it is already on its next date");
       const main = row.createDiv({ cls: "brewin-task-main" });
       const title = main.createDiv({ cls: "brewin-task-title" });
-      title.createSpan({ cls: "brewin-recur", text: "🔁 " });
+      title.createSpan({ cls: "brewin-recur", text: });
       const link = pressable(title.createSpan({ cls: "brewin-task-link", text: r.task.title }));
       link.addEventListener("click", () => this.editTask(r.task));
       const next = r.task.scheduled && r.task.scheduled > today ? ` · next ${relativeDay(r.task.scheduled, today)}` : "";
@@ -1268,7 +1268,7 @@ export class DashboardView extends DashMenuPane {
     if (!list.length) {
       root.createDiv({ cls: "brewin-empty", text: "Inbox zero — everything has a date, a context or a Someday." });
     } else {
-      this.sectionHeader(root, "📥 Needs a context or a day", list.length);
+      this.sectionHeader(root, "Needs a context or a day", list.length);
       list.forEach((t) => this.taskRow(root, t));
     }
     if (someday.length) this.renderSomeday(root, someday);
@@ -1323,10 +1323,10 @@ export class DashboardView extends DashMenuPane {
     }
     if (late.length) this.renderLate(root, late, today);
     if (g.onhold.length) {
-      this.sectionHeader(root, "⏸ On hold", g.onhold.length);
+      this.sectionHeader(root, "On hold", g.onhold.length);
       g.onhold.forEach((t) => this.taskRow(root, t));
     }
-    if (notesPast.length) this.noteSection(root, "🗒 In your notes — past their date", notesPast, today);
+    if (notesPast.length) this.noteSection(root, "In your notes — past their date", notesPast, today);
   }
 
   /** Checkbox tasks from other notes, earliest first, each saying which note it is in. */
