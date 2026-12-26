@@ -74,7 +74,7 @@ type TaskPanelSection = Omit<MonthPanelSection, "kind"> & {
 
 /**
  * The calendar itself, drawn into any element: the Calendar tab (CalendarView, below) and the
- * dashboard's 📆 Calendar view both host one, as the Time report is hosted in two places. It holds
+ * dashboard's Calendar view both host one, as the Time report is hosted in two places. It holds
  * what you were looking at (view, day, folded sections); the host only supplies somewhere to draw.
  */
 export class CalendarPane {
@@ -359,7 +359,7 @@ export class CalendarPane {
     void this.render();
   }
 
-  /** A project tab's 🗓 Time-block: today's hour grid with "To plan" open on that project's undated tasks. */
+  /** A project tab's Time-block: today's hour grid with "To plan" open on that project's undated tasks. */
   async planFor(projectPath: string): Promise<void> {
     this.planProject = projectPath;
     this.sectionOpen.set(`plan-project:${projectPath}`, true);
@@ -427,7 +427,7 @@ export class CalendarPane {
 
     this.renderTasksPanel(root, {
       open: s.monthTasksOpen,
-      openLabel: "🗓 This month",
+      openLabel: "This month",
       name: "this month's tasks",
       toggle: () => runAsync(async () => {
         s.monthTasksOpen = !s.monthTasksOpen;
@@ -456,7 +456,7 @@ export class CalendarPane {
 
     this.renderTasksPanel(root, {
       open: s.weekTasksOpen,
-      openLabel: "🗓 This week",
+      openLabel: "This week",
       name: "this week's tasks",
       toggle: () => runAsync(async () => {
         s.weekTasksOpen = !s.weekTasksOpen;
@@ -503,7 +503,7 @@ export class CalendarPane {
     const topPaths = new Set(plan.top.map((t) => t.path));
     const base = { start: null, end: null, isCurrent: false, fallbackDate: day, emptyText: "" };
     const sections: TaskPanelSection[] = [
-      { ...base, key: `plan-top:${day}`, kind: "none", label: `⭐ Top ${TOP_LIMIT}`, tasks: untimed(plan.top.filter((t) => t.status !== "done")), defaultOpen: true, addPlaceholder: "", emptyText: day === today ? "None starred — Plan my day, or ⋯ → Top 3." : "None starred." },
+      { ...base, key: `plan-top:${day}`, kind: "none", label: `Top ${TOP_LIMIT}`, tasks: untimed(plan.top.filter((t) => t.status !== "done")), defaultOpen: true, addPlaceholder: "", emptyText: day === today ? "None starred — Plan my day, or ⋯ → Top 3." : "None starred." },
       {
         ...base,
         key: `plan-day:${day}`,
@@ -533,7 +533,7 @@ export class CalendarPane {
           ...base,
           key: `plan-project:${p.path}`,
           kind: "none",
-          label: `📁 ${p.name}`,
+          label: `${p.name}`,
           tasks: list,
           defaultOpen: p.path === this.planProject,
           addPlaceholder: `＋ Add to ${p.name}…`,
@@ -574,7 +574,7 @@ export class CalendarPane {
     );
     this.renderTasksPanel(root, {
       open: s.planPanelOpen,
-      openLabel: "🧭 To plan",
+      openLabel: "To plan",
       name: "the tasks to plan",
       cls: "brewin-plan-panel",
       toggle: () => runAsync(async () => {
@@ -638,7 +638,7 @@ export class CalendarPane {
     // off a phone screen, so it folds to a thin strip that still shows the open count.
     const head = wrap.createDiv({ cls: "brewin-caltasks-head" });
     head.createSpan({ cls: "brewin-expander", text: open ? "▾" : "▸" });
-    head.createSpan({ cls: "brewin-caltasks-head-label", text: open ? cfg.openLabel : "🗓" });
+    head.createSpan({ cls: "brewin-caltasks-head-label", text: open ? cfg.openLabel });
     if (openCount) head.createSpan({ cls: "brewin-count", text: String(openCount) });
     head.setAttr("role", "button");
     head.setAttr("tabindex", "0");
@@ -931,8 +931,8 @@ export class CalendarPane {
     el.style.left = `calc(${(seg.startCol / colCount) * 100}% + 2px)`;
     el.style.width = `calc(${((seg.endCol - seg.startCol + 1) / colCount) * 100}% - 4px)`;
     el.style.top = `${seg.lane * BAR_H}px`;
-    el.setText((isTask ? "● " : "") + (s.recurring ? "🔁 " : "") + (seg.continuesLeft ? "◀ " : "") + s.title);
-    if (s.location) el.setAttr("title", `📍 ${s.location}`);
+    el.setText((isTask ? "● " : "") + (s.recurring ? "") + (seg.continuesLeft ? "◀ " : "") + s.title);
+    if (s.location) el.setAttr("title", `${s.location}`);
     pressable(el, { label: itemLabel({ kind: s.kind, title: s.title }) + (s.recurring ? ", repeats" : "") });
     el.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -974,8 +974,8 @@ export class CalendarPane {
     const glyph =
       it.kind === "task" ? "●" : it.kind === "event" ? "▮" : it.kind === "project" ? "◆" : it.kind === "training" ? "▲" : it.kind === "birthday" ? "🎂" : it.kind === "note" ? "☐" : it.kind === "external" ? "📆" : it.kind === "session" ? "⏱" : "◇";
     el.createSpan({ cls: "g", text: glyph + " " });
-    // A training session repeats by plan, not by RRULE — the 🔁 would be noise on every one.
-    const label = (it.recurring && it.kind !== "training" ? "🔁 " : "") + (it.start ? `${it.start} ${it.title}` : it.title);
+    // A training session repeats by plan, not by RRULE — the would be noise on every one.
+    const label = (it.recurring && it.kind !== "training" ? : "") + (it.start ? `${it.start} ${it.title}` : it.title);
     el.createSpan({ text: label });
     el.addEventListener("click", (e) => {
       e.stopPropagation();
